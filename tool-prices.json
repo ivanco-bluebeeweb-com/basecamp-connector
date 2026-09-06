@@ -1,17 +1,20 @@
 {
-  "connect_basecamp": 0,
-  "list_connections": 0,
-  "disconnect_basecamp": 0,
-  "list_projects": 8,
-  "get_project": 8,
-  "create_project": 16,
-  "list_todos": 8,
-  "create_todo": 16,
-  "complete_todo": 8,
-  "uncomplete_todo": 8,
-  "list_messages": 8,
-  "post_message": 8,
-  "list_webhooks": 8,
-  "create_webhook": 16,
-  "audit_basecamp_health": 40
+  "pricing_model": "per_action",
+  "tool_prices": {
+    "connect_basecamp": 0,
+    "list_connections": 0,
+    "disconnect_basecamp": 0,
+    "list_projects": 1,
+    "get_project": 1,
+    "create_project": 3,
+    "list_todos": 1,
+    "create_todo": 2,
+    "complete_todo": 2,
+    "uncomplete_todo": 2,
+    "list_messages": 1,
+    "post_message": 3,
+    "list_webhooks": 1,
+    "create_webhook": 3,
+    "audit_basecamp_health": 5
+  }
 }
