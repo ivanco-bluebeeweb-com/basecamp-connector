@@ -1084,5 +1084,12 @@
       "create_webhook": 16,
       "audit_basecamp_health": 40
     }
-  }
+  },
+  "secrets": [
+    {
+      "name": "basecamp_connections",
+      "description": "Stored encrypted connections and credentials for basecamp-connector",
+      "required": false
+    }
+  ]
 }
