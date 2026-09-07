@@ -1,21 +1,17 @@
 # Basecamp Connector — UI Component Plan
 
-## Sidebar structure
-Use a plain full-width vertical layout; no decorative cards. The sidebar contains: connection status/list, connect form when needed, a help modal trigger, and **App settings as the final item**.
+## 1. Left Sidebar Architecture (slot="left")
+Сайдбар строится строго по `UI_INTERFACE_STANDARD.md`:
+- **Без карточек (`ui.Card`) в сайдбаре**: контейнеры только `ui.Stack` с `gap` и `ui.Divider`.
+- **Полная ширина**: корневой стек и вложенные формы растянуты через `align="stretch"`.
+- **Трёхрежимный вход**:
+  1. Кнопка первичного входа `Sign in with Basecamp (OAuth / SSO)` (`variant="primary"`, `icon="login"`).
+  2. Разделитель `ui.Divider()`.
+  3. Форма подключения по токену / API с четкими `variant="label"` текстами и контекстными `placeholder`.
+  4. Разделитель и кнопка справки `_help_modal()`.
+  5. Единственная вторичная кнопка `App settings` (`variant="secondary"`, `icon="settings"`) в самом низу панели.
 
-## Form rules (mandatory)
-- Each `Input` has a visible `Label`; placeholders are specific to the requested value.
-- The form container spans the complete sidebar width and its inner content is stretched to that width.
-- Setup instructions exist only in the help modal, never duplicated next to the form.
-- Secrets use secret inputs and never re-render their stored values.
-- Validation feedback appears next to the relevant field and preserves non-secret user input.
-
-## Views to implement after discovery
-- **Connection:** connect, list masked connections, reauthorization state and settings-only disconnect.
-- **Overview:** a read-only health/audit summary derived from verified endpoints.
-- **Resources:** searchable/paginated lists and detail drawer/view for verified provider resources.
-- **Operations:** forms for verified create/update operations; destructive or financial actions visually marked.
-- **Webhooks:** verified subscriptions only, including signing-secret guidance and delivery state when available.
-
-## Acceptance checks
-Test narrow and wide sidebar rendering, empty/connected/error states, keyboard navigation, visible labels, contextual placeholders, and absence of duplicated onboarding instructions.
+## 2. Settings Screen (panels_settings.py)
+- Центрированный экран настроек аккаунта.
+- Список подключенных аккаунтов с маскированными токенами.
+- Возможность безопасного отключения аккаунта (`disconnect_basecamp`) с предупреждением об удалении сохраненных секретов.

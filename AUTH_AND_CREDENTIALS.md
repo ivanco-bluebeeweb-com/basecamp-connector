@@ -1,18 +1,30 @@
-# Basecamp Connector — Authentication & Credentials
+# Basecamp Connector — Authentication & Credentials Standard
 
-## Principle
-This connector uses customer-provided credentials and holds them only in Imperal encrypted secrets storage. The panel never displays saved secret values.
+## 1. Supported Authentication Mechanisms
 
-## Authentication decision gate
-Before implementation, determine the officially supported model for Basecamp:
-- **OAuth 2.0:** use authorization code + PKCE where supported; persist refresh metadata securely and handle re-consent.
-- **Service-to-service OAuth:** request only documented client credentials/scopes and validate with a harmless call.
-- **API token/key:** ask for the exact token plus required account/tenant/base URL only when the vendor requires them.
-- **Self-hosted/local:** require HTTPS base URL and validate ownership/connectivity without exposing credential material.
+Basecamp (37signals) использует централизованный сервис авторизации **Launchpad**:
 
-## Required UX behavior
-- Every credential input has a visible label and contextual placeholder.
-- Explain where the credential is obtained only in the help modal, not duplicated in the sidebar.
-- On connect, validate without mutating the provider account; on failure, return a safe actionable message.
-- Connection lists show label, provider identity/tenant where safe, health/reauthorization state, and masked identifiers.
-- Disconnect deletes only the locally stored Imperal credential.
+1. **OAuth 2.0 Web Flow**:
+   - Authorization URL: `https://launchpad.37signals.com/authorization/new`
+   - Token Exchange: `https://launchpad.37signals.com/authorization/token`
+   - Scope: `read_write` по умолчанию на выбранные аккаунты пользователя.
+   - Verification endpoint: `https://launchpad.37signals.com/authorization.json`
+2. **Personal Access Token / Bearer Token**:
+   - Токен пользователя передается в заголовке `Authorization: Bearer <access_token>`.
+   - Необходим `account_id` (числовой идентификатор аккаунта Basecamp).
+3. **Machine-to-Machine / Client Credentials**:
+   - Интеграция через зарегистрированное приложение в Launchpad с `client_id` и `client_secret` для фоновых серверных интеграций.
+
+---
+
+## 2. Token Lifecycle & Error Handling
+
+- **Header requirements**:
+  - `Authorization: Bearer <token>`
+  - `User-Agent: Imperal-Cloud-Basecamp-Connector (support@imperal.io)` (ОБЯЗАТЕЛЕН по спецификации Basecamp API)
+- **Token Expiration**:
+  - Токены Basecamp OAuth обновляются через `refresh_token` при получении HTTP 401.
+  - Коннектор перехватывает 401 и возвращает четкое сообщение с предложением переподключить аккаунт или обновить токен.
+- **Storage**:
+  - Все токены и credentials сохраняются исключительно в `ctx.secrets` под ключом `basecamp_connections`.
+  - Секреты никогда не логируются и маскируются в UI (`_mask()`).
