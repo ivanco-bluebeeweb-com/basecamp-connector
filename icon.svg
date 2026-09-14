@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="basecamp-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2563EB"/>
-      <stop offset="1" stop-color="#1D4ED8"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#basecamp-bg)"/>
-  <circle cx="32" cy="32" r="16" fill="white" opacity="0.9"/>
-  <text x="32" y="38" font-size="18" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#1D4ED8">BA</text>
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.6487 54.5038C21.6489 31.9083 36.916 5.64905 67.7252 5.64905C98.5343 5.64905 113.771 46.168 115.694 73.6485" stroke="#1D2D35" stroke-width="10.4123" stroke-linecap="round" stroke-linejoin="round"/>
+<path opacity="0.4" d="M128 89.0379L36.2137 126.84L0 38.9618L16.5495 32.122L91.7863 1.16028L128 89.0379Z" fill="#FFE000"/>
+<path d="M123.695 98.9922L26.5038 119.084L7.23657 25.9847L23.5727 22.5955L104.458 5.89319L123.695 98.9922Z" fill="#FFE000"/>
+<path d="M67.7253 5.58789C98.5345 5.58789 113.771 46.1679 115.695 73.6488C107.603 87.6947 88.2138 92.9771 67.7253 92.9771C59.4118 93.1298 51.1636 91.4814 43.5474 88.145C35.9312 84.8086 29.1273 79.8633 23.603 73.6488C23.603 73.6488 33.2519 47.6032 42.2596 47.542C48.8551 47.542 54.4733 59.7558 59.7559 59.7558C65.0384 59.7558 76.0001 36.3054 76.0001 36.3054" stroke="#1D2D35" stroke-width="10.4123" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
